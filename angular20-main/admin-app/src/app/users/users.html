@@ -1,0 +1,124 @@
+<div class="users-container">
+  <header class="users-header">
+    <h2>Users</h2>
+    <div class="header-actions">
+      <button class="btn-primary" (click)="toggleAddForm()">
+        {{ showAddForm ? 'Cancel' : 'Add User' }}
+      </button>
+      <button class="btn-secondary" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- Add User Form -->
+  <div class="add-user-form" *ngIf="showAddForm">
+    <h3>Add New User</h3>
+    <form (ngSubmit)="addUser()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="newName">Name *</label>
+          <input
+            type="text"
+            id="newName"
+            [(ngModel)]="newUser.name"
+            name="newName"
+            required
+            placeholder="Full name"
+          />
+        </div>
+        <div class="form-group">
+          <label for="newUsername">Username</label>
+          <input
+            type="text"
+            id="newUsername"
+            [(ngModel)]="newUser.username"
+            name="newUsername"
+            placeholder="Username"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="newEmail">Email *</label>
+          <input
+            type="email"
+            id="newEmail"
+            [(ngModel)]="newUser.email"
+            name="newEmail"
+            required
+            email
+            placeholder="Email address"
+          />
+        </div>
+        <div class="form-group">
+          <label for="newPhone">Phone</label>
+          <input
+            type="text"
+            id="newPhone"
+            [(ngModel)]="newUser.phone"
+            name="newPhone"
+            placeholder="Phone number"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="newPassword">Password *</label>
+        <input
+          type="password"
+          id="newPassword"
+          [(ngModel)]="newUser.password"
+          name="newPassword"
+          required
+          minlength="6"
+          placeholder="Password (min 6 characters)"
+        />
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" [disabled]="isLoading" class="btn-submit">
+        {{ isLoading ? 'Adding...' : 'Add User' }}
+      </button>
+    </form>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error-message" *ngIf="errorMessage && !showAddForm">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Users Table -->
+  <div class="users-table-container">
+    <table class="users-table" *ngIf="users.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Phone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phone }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Loading State -->
+    
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="users.length === 0 && !isLoading && !errorMessage">
+      No users found. Add a new user to get started.
+    </div>
+  </div>
+</div>

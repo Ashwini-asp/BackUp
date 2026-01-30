@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="crudApp">
+<head>
+    <meta charset="UTF-8">
+    <title>User Form</title>
+
+    <!-- ✅ AngularJS MUST be loaded FIRST -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <!-- ✅ App JS -->
+    <script src="./app.js"></script>
+    <script src="./services/userService.js"></script>
+    <script src="./controllers/userController.js"></script>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body ng-controller="UserController">
+
+    <h2>User Form</h2>
+
+    <form ng-submit="saveUser()">
+
+        <input type="text" ng-model="user.name" placeholder="Name" required>
+        <input type="email" ng-model="user.email" placeholder="Email" required>
+        <input type="text" ng-model="user.phone" placeholder="Phone Number" required>
+        <input type="password" ng-model="user.password" placeholder="Password" required>
+
+        <br><br>
+
+        <button type="submit">
+            {{ user.id ? 'Update' : 'Create' }}
+        </button>
+        <button type="button" ng-click="reset()">Reset</button>
+    </form>
+
+    <hr>
+
+    <div ng-repeat="u in users">
+        <h3>{{ u.name }}</h3>
+        <p>Email: {{ u.email }}</p>
+        <p>Phone: {{ u.phone }}</p>
+
+        <button ng-click="editUser(u)">Edit</button>
+        <button ng-click="deleteUser(u.id)">Delete</button>
+    </div>
+
+</body>
+</html>

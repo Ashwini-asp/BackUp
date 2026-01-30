@@ -1,0 +1,23 @@
+<!-- Show admin panel only when logged in -->
+<nav class="app-nav" *ngIf="isLoggedIn()">
+  <div class="nav-brand">Admin Panel</div>
+  <div class="nav-links">
+    <a routerLink="/users" routerLinkActive="active">Users</a>
+    <a routerLink="/customers" routerLinkActive="active">Customers</a>
+    <a routerLink="/plans" routerLinkActive="active">Plans</a>
+  </div>
+  <div class="nav-actions">
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- Show login form when not logged in -->
+<div class="login-wrapper" *ngIf="!isLoggedIn()">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- Show admin content when logged in -->
+<div class="admin-content" *ngIf="isLoggedIn()">
+  <router-outlet></router-outlet>
+</div>
+

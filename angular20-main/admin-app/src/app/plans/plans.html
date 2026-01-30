@@ -1,0 +1,147 @@
+<div class="container">
+  <header class="header">
+    <h1>Plans Management</h1>
+    <button class="btn btn-primary" (click)="toggleAddForm()">
+      {{ showAddForm ? 'Cancel' : 'Add Plan' }}
+    </button>
+    <button class="btn btn-secondary" (click)="logout()">Logout</button>
+  </header>
+
+  <!-- Add Plan Form -->
+  <div class="form-container" *ngIf="showAddForm">
+    <h2>Add New Plan</h2>
+    <form (ngSubmit)="addPlan()">
+      <div class="form-group">
+        <label for="name">Plan Name *</label>
+        <input 
+          type="text" 
+          id="name" 
+          [(ngModel)]="newPlan.name" 
+          name="name" 
+          required
+          placeholder="Enter plan name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="duration">Duration (days) *</label>
+        <input 
+          type="number" 
+          id="duration" 
+          [(ngModel)]="newPlan.duration" 
+          name="duration" 
+          required
+          min="0"
+          placeholder="Enter duration in days"
+        />
+      </div>
+      <div class="form-group">
+        <label for="price">Price ($) *</label>
+        <input 
+          type="number" 
+          id="price" 
+          [(ngModel)]="newPlan.price" 
+          name="price" 
+          required
+          min="0"
+          step="0.01"
+          placeholder="Enter price"
+        />
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+        {{ isLoading ? 'Adding...' : 'Add Plan' }}
+      </button>
+    </form>
+  </div>
+
+  <!-- Edit Plan Form -->
+  <div class="form-container" *ngIf="showEditForm">
+    <h2>Edit Plan</h2>
+    <form (ngSubmit)="updatePlan()">
+      <div class="form-group">
+        <label for="edit-name">Plan Name *</label>
+        <input 
+          type="text" 
+          id="edit-name" 
+          [(ngModel)]="editPlan.name" 
+          name="edit-name" 
+          required
+          placeholder="Enter plan name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="edit-duration">Duration (days) *</label>
+        <input 
+          type="number" 
+          id="edit-duration" 
+          [(ngModel)]="editPlan.duration" 
+          name="edit-duration" 
+          required
+          min="0"
+          placeholder="Enter duration in days"
+        />
+      </div>
+      <div class="form-group">
+        <label for="edit-price">Price ($) *</label>
+        <input 
+          type="number" 
+          id="edit-price" 
+          [(ngModel)]="editPlan.price" 
+          name="edit-price" 
+          required
+          min="0"
+          step="0.01"
+          placeholder="Enter price"
+        />
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+          {{ isLoading ? 'Updating...' : 'Update Plan' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="cancelEdit()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading Indicator -->
+  <div class="loading" *ngIf="isLoading && !showAddForm && !showEditForm">
+    Loading plans...
+  </div>
+
+  <!-- Plans List -->
+  <div class="table-container" *ngIf="!isLoading || plans.length > 0">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Duration (days)</th>
+          <th>Price ($)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let plan of plans">
+          <td>{{ plan.id }}</td>
+          <td>{{ plan.name }}</td>
+          <td>{{ plan.duration }}</td>
+          <td>{{ plan.price | currency }}</td>
+          <td class="actions">
+            <button class="btn btn-edit" (click)="editPlanById(plan)">Edit</button>
+            <button class="btn btn-delete" (click)="deletePlan(plan.id!)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="plans.length === 0">
+          <td colspan="5" class="no-data">No plans found. Add a plan to get started.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

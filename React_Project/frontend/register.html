@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register - Recipe AI Boat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .register-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .brand-logo svg {
+            width: 48px;
+            height: 48px;
+            fill: var(--ocean-primary);
+        }
+        .brand-logo h1 {
+            font-size: 1.75rem;
+            background: var(--ocean-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-wrapper">
+        <div class="login-container fade-in">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="brand-logo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                        <h1>Recipe AI Boat</h1>
+                    </div>
+                    <p>Create your account to get started</p>
+                </div>
+                
+                <div class="login-body">
+                    <div id="error" class="alert alert-danger" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span id="error-message"></span>
+                    </div>
+                    
+                    <div id="success" class="alert alert-success" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span id="success-message"></span>
+                    </div>
+                    
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label class="form-label required" for="name">Full Name</label>
+                            <input 
+                                type="text" 
+                                id="name"
+                                name="name" 
+                                class="form-control form-control-lg" 
+                                placeholder="Enter your full name" 
+                                required 
+                                autocomplete="name"
+                            />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required" for="email">Email Address</label>
+                            <input 
+                                type="email" 
+                                id="email"
+                                name="email" 
+                                class="form-control form-control-lg" 
+                                placeholder="Enter your email" 
+                                required 
+                                autocomplete="email"
+                            />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required" for="phone">Phone Number</label>
+                            <input 
+                                type="tel" 
+                                id="phone"
+                                name="phone" 
+                                class="form-control form-control-lg" 
+                                placeholder="Enter your phone number" 
+                                required 
+                                autocomplete="tel"
+                                pattern="[0-9]{10}"
+                                title="Please enter a 10-digit phone number"
+                            />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required" for="password">Password</label>
+                            <input 
+                                type="password" 
+                                id="password"
+                                name="password" 
+                                class="form-control form-control-lg" 
+                                placeholder="Create a password" 
+                                required 
+                                autocomplete="new-password"
+                                minlength="6"
+                            />
+                            <small class="form-help">Must be at least 6 characters</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label required" for="confirmPassword">Confirm Password</label>
+                            <input 
+                                type="password" 
+                                id="confirmPassword"
+                                name="confirmPassword" 
+                                class="form-control form-control-lg" 
+                                placeholder="Confirm your password" 
+                                required 
+                                autocomplete="new-password"
+                            />
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                                </svg>
+                                Create Account
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div style="text-align: center; margin-top: 1.5rem;">
+                        <p style="color: var(--text-secondary);">
+                            Already have an account? 
+                            <a href="login.html" style="color: var(--primary-color); font-weight: 600;">
+                                Sign in here
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="login-footer">
+                    <p>&copy; 2024 Recipe AI Boat. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Registration page loaded');
+            
+            // Check if already logged in
+            const token = localStorage.getItem('authToken');
+            const user = localStorage.getItem('currentUser');
+            
+            if (token && user) {
+                console.log('User already logged in, redirecting to chat');
+                window.location.href = 'chat.html';
+                return;
+            }
+            
+            const form = document.getElementById('registerForm');
+            const errorDiv = document.getElementById('error');
+            const errorMessage = document.getElementById('error-message');
+            const successDiv = document.getElementById('success');
+            const successMessage = document.getElementById('success-message');
+            const submitBtn = document.getElementById('submitBtn');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                console.log('Form submitted');
+                
+                errorDiv.style.display = 'none';
+                successDiv.style.display = 'none';
+                
+                const name = form.name.value.trim();
+                const email = form.email.value.trim();
+                const phone = form.phone.value.trim();
+                const password = form.password.value;
+                const confirmPassword = form.confirmPassword.value;
+
+                console.log('Form data:', { name, email, phone, passwordLength: password.length });
+
+                // Validation
+                if (!name || !email || !phone || !password || !confirmPassword) {
+                    console.log('Validation failed: empty fields');
+                    showError('Please fill in all required fields.');
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    console.log('Validation failed: passwords do not match');
+                    showError('Passwords do not match.');
+                    return;
+                }
+
+                if (password.length < 6) {
+                    console.log('Validation failed: password too short');
+                    showError('Password must be at least 6 characters.');
+                    return;
+                }
+
+                // Phone validation - basic 10 digit check
+                const phoneRegex = /^[0-9]{10}$/;
+                if (!phoneRegex.test(phone)) {
+                    console.log('Validation failed: invalid phone format');
+                    showError('Please enter a valid 10-digit phone number.');
+                    return;
+                }
+
+                // Show loading state
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<div class="loading-spinner" style="width: 20px; height: 20px; border-width: 2px; margin: 0;"></div> Creating Account...';
+                console.log('Sending registration request to API...');
+
+                // Make API call to create user
+                const requestData = {
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    password: password
+                };
+                console.log('Request data:', requestData);
+                
+                fetch('http://127.0.0.1:8000/user/register/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestData)
+                })
+                .then(async function (res) {
+                    console.log('Response received:', res.status, res.statusText);
+                    
+                    if (res.ok) {
+                        const data = await res.json();
+                        console.log('Registration successful:', data);
+                        
+                        // Show success message
+                        successDiv.style.display = 'flex';
+                        successMessage.textContent = 'Account created successfully! Redirecting to login...';
+                        
+                        // Disable form
+                        form.reset();
+                        submitBtn.disabled = true;
+                        
+                        // Redirect to login after 2 seconds
+                        setTimeout(function() {
+                            window.location.href = 'login.html';
+                        }, 2000);
+                    } else {
+                        let data;
+                        try { 
+                            data = await res.json(); 
+                            console.log('Error response data:', data);
+                        } catch (err) { 
+                            data = {}; 
+                            console.log('Could not parse error response');
+                        }
+                        
+                        // Handle specific errors
+                        if (data.email) {
+                            console.log('Error: Email already registered');
+                            showError('This email is already registered. Please use a different email.');
+                        } else if (data.phone) {
+                            console.log('Error: Phone already registered');
+                            showError('This phone number is already registered.');
+                        } else if (data.error) {
+                            console.log('Error:', data.error);
+                            showError(data.error);
+                        } else {
+                            console.log('Registration failed with status:', res.status);
+                            showError('Registration failed. Status: ' + res.status);
+                        }
+                        resetSubmitButton();
+                    }
+                })
+                .catch(function (err) {
+                    console.error('Registration request failed:', err);
+                    showError('Network error. Please check your connection and try again. Error: ' + err.message);
+                    resetSubmitButton();
+                });
+            });
+
+            function showError(message) {
+                console.log('Showing error:', message);
+                errorDiv.style.display = 'flex';
+                errorMessage.textContent = message;
+                errorDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            function resetSubmitButton() {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg> Create Account';
+            }
+        });
+    </script>
+</body>
+</html>
+

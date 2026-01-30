@@ -1,0 +1,161 @@
+<div class="container">
+  <header class="header">
+    <h1>Customers Management</h1>
+    <button class="btn btn-primary" (click)="toggleAddForm()">
+      {{ showAddForm ? 'Cancel' : 'Add Customer' }}
+    </button>
+    <button class="btn btn-secondary" (click)="logout()">Logout</button>
+  </header>
+
+  <!-- Add Customer Form -->
+  <div class="form-container" *ngIf="showAddForm">
+    <h2>Add New Customer</h2>
+    <form (ngSubmit)="addCustomer()">
+      <div class="form-group">
+        <label for="name">Name *</label>
+        <input 
+          type="text" 
+          id="name" 
+          [(ngModel)]="newCustomer.name" 
+          name="name" 
+          required
+          placeholder="Enter customer name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input 
+          type="email" 
+          id="email" 
+          [(ngModel)]="newCustomer.email" 
+          name="email" 
+          required
+          placeholder="Enter customer email"
+        />
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input 
+          type="text" 
+          id="phone" 
+          [(ngModel)]="newCustomer.phone" 
+          name="phone" 
+          placeholder="Enter phone number"
+        />
+      </div>
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea 
+          id="address" 
+          [(ngModel)]="newCustomer.address" 
+          name="address" 
+          rows="3"
+          placeholder="Enter address"
+        ></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+        {{ isLoading ? 'Adding...' : 'Add Customer' }}
+      </button>
+    </form>
+  </div>
+
+  <!-- Edit Customer Form -->
+  <div class="form-container" *ngIf="showEditForm">
+    <h2>Edit Customer</h2>
+    <form (ngSubmit)="updateCustomer()">
+      <div class="form-group">
+        <label for="edit-name">Name *</label>
+        <input 
+          type="text" 
+          id="edit-name" 
+          [(ngModel)]="editCustomer.name" 
+          name="edit-name" 
+          required
+          placeholder="Enter customer name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="edit-email">Email *</label>
+        <input 
+          type="email" 
+          id="edit-email" 
+          [(ngModel)]="editCustomer.email" 
+          name="edit-email" 
+          required
+          placeholder="Enter customer email"
+        />
+      </div>
+      <div class="form-group">
+        <label for="edit-phone">Phone</label>
+        <input 
+          type="text" 
+          id="edit-phone" 
+          [(ngModel)]="editCustomer.phone" 
+          name="edit-phone" 
+          placeholder="Enter phone number"
+        />
+      </div>
+      <div class="form-group">
+        <label for="edit-address">Address</label>
+        <textarea 
+          id="edit-address" 
+          [(ngModel)]="editCustomer.address" 
+          name="edit-address" 
+          rows="3"
+          placeholder="Enter address"
+        ></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+          {{ isLoading ? 'Updating...' : 'Update Customer' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="cancelEdit()">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading Indicator -->
+  <div class="loading" *ngIf="isLoading && !showAddForm && !showEditForm">
+    Loading customers...
+  </div>
+
+  <!-- Customers List -->
+  <div class="table-container" *ngIf="!isLoading || customers.length > 0">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let customer of customers">
+          <td>{{ customer.id }}</td>
+          <td>{{ customer.name }}</td>
+          <td>{{ customer.email }}</td>
+          <td>{{ customer.phone }}</td>
+          <td>{{ customer.address }}</td>
+          <td class="actions">
+            <button class="btn btn-edit" (click)="editCustomerById(customer)">Edit</button>
+            <button class="btn btn-delete" (click)="deleteCustomer(customer.id!)">Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="customers.length === 0">
+          <td colspan="6" class="no-data">No customers found. Add a customer to get started.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
